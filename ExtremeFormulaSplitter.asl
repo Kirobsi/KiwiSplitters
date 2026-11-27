@@ -32,10 +32,10 @@ init
 	var jit = vars.Uhara.CreateTool("Unity", "DotNet", "JitSave");
 	vars.util = vars.Uhara.CreateTool("Unity", "Utils");
 
-	//Method flags in lieu of usable fields (seemingly prone to crashing the game! dunno why!)
-	IntPtr ResetSave = jit.AddFlag("DeleteSaveDataButton", "RestartStoryMode");
+	//Method flags in lieu of usable fields (seemingly prone to crashing the game with unityexplorer installed! dunno why!)
+	//IntPtr ResetSave = jit.AddFlag("DeleteSaveDataButton", "RestartStoryMode");
 	IntPtr SceneChange = jit.AddFlag("CharacterCardsInfo", "StartSceneTransition");	//only used at the end of platforming stuff
-	vars.Resolver.Watch<ulong>("ResetSave", ResetSave);
+	//vars.Resolver.Watch<ulong>("ResetSave", ResetSave);
 	vars.Resolver.Watch<ulong>("SceneChange", SceneChange);
 	jit.ProcessQueue();
 
@@ -240,8 +240,7 @@ onSplit
 
 reset
 {
-	if (current.ResetSave > old.ResetSave) {return true;}
-	else if (current.ResetTourney && !old.ResetTourney) {return true;}
+	if (current.ResetTourney && !old.ResetTourney) {return true;}
 }
 
 
